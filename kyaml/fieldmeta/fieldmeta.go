@@ -236,12 +236,12 @@ func (it FieldValueType) TagForValue(value string) string {
 	case String:
 		return yaml.NodeTagString
 	case Bool:
-		if _, err := strconv.ParseBool(string(it)); err != nil {
+		if _, err := strconv.ParseBool(value); err != nil {
 			return ""
 		}
 		return yaml.NodeTagBool
 	case Int:
-		if _, err := strconv.ParseInt(string(it), 0, 32); err != nil {
+		if _, err := strconv.ParseInt(value, 0, 32); err != nil {
 			return ""
 		}
 		return yaml.NodeTagInt
